@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortress — Guida all'uso</title>
+<meta name="claude:search" content="Guida all'uso di Consentify Fortress, l'app Android che analizza atti legali con un'intelligenza artificiale che lavora sul telefono. Spiega passo per passo caricamento, oscuramento, analisi, ascolto, chat, esportazione, impostazioni e sicurezza, con schemi dei menu. Pagina lunga a capitoli, blu notte e oro, come un manuale tascabile.">
+<style>
+/* VOICE: calma, precisa, da manuale per professionisti; niente toni promozionali.
+   IDEA: il vademecum tascabile che si dà al collega, con la mappa ripiegata dell'app in copertina.
+   PICTURE: la mappa del percorso di un atto (carica → oscura → analizza → report → ascolta/esporta) dentro un telefono.
+   COLOUR and TYPE: blu notte Fortress #0b1324 e oro #f5c518, bianco; caratteri di sistema (nessuna risorsa esterna: privacy).
+   LAYOUT: copertina a tutta larghezza con la mappa, riga di capitoli, testo a colonna unica di 70 caratteri. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1324);--ink:light-dark(#0f1a2e,#eef2f8);--soft:light-dark(#5a6478,#a6b0c3);--line:light-dark(#dfe4ec,#24314a);--gold:#f5c518;--gold-ink:light-dark(#8a6a00,#f5c518);--navy:#0b1324;--panel:light-dark(#f4f6fa,#121d33);--warn:light-dark(#9a2d1f,#ff9b8a);--warnbg:light-dark(#fff1ee,#2a1717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}
+p,li{max-width:68ch}
+a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:3px}
+strong{font-weight:650}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.cover{background:var(--navy);color:#eef2f8;padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(24px,4vw,48px)}
+.cover .wrap{max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.02em;color:var(--gold)}
+.brand svg{width:34px;height:40px;flex:none}
+.cover h1{font-size:clamp(34px,5.4vw,52px);margin:18px 0 10px;color:#fff}
+.cover .sub{color:#c5cee0;font-size:18px;max-width:60ch;margin:0}
+.cover .meta{color:#8f9bb3;font-size:14px;margin-top:10px}
+.map{margin-top:clamp(22px,3vw,36px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;align-items:stretch}
+.step{position:relative;padding:16px 18px 18px;background:#121d33;border-top:3px solid var(--gold)}
+.step+.step{margin-left:14px}
+.step+.step::before{content:"";position:absolute;left:-14px;top:30px;width:14px;height:2px;background:var(--gold)}
+.step .n{font-size:13px;color:var(--gold);font-weight:700}
+.step h3{font-size:19px;color:#fff;margin:4px 0 6px}
+.step p{font-size:14.5px;color:#c5cee0;margin:0;line-height:1.45}
+.step code{color:#ffe58a;font-size:13.5px}
+.on{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:#c5cee0}
+.on b{color:var(--gold);font-weight:650}
+@media(max-width:900px){.map{grid-template-columns:minmax(0,1fr)}.step+.step{margin-left:0;margin-top:14px}.step+.step::before{left:30px;top:-14px;width:2px;height:14px}}
+</style>
+<header class="cover">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 34 40" aria-hidden="true"><path d="M17 1 32 7v12c0 10-6.5 16.5-15 20C8.5 35.5 2 29 2 19V7z" fill="#f5c518"/><path d="M17 6 27 10v9c0 7-4.4 11.6-10 14.3C11.4 30.6 7 26 7 19v-9z" fill="#0b1324"/><rect x="12" y="17" width="10" height="9" rx="1.5" fill="#f5c518"/><path d="M14 17v-3a3 3 0 0 1 6 0v3" fill="none" stroke="#f5c518" stroke-width="2"/></svg>
+      Consentify Fortress
+    </div>
+    <h1>Guida all'uso</h1>
+    <p class="sub">Un assistente per l'avvocato che legge, oscura, analizza e legge ad alta voce gli atti con un'intelligenza artificiale che lavora interamente sul telefono.</p>
+    <p class="meta">Versione di prova · dicembre 2026 · Android · le schermate e alcune funzioni possono cambiare nelle versioni successive</p>
+
+    <div class="map" role="list" aria-label="Il percorso di un atto in Fortress">
+      <div class="step" role="listitem"><div class="n">1 · Home</div><h3>Carica o scansiona</h3><p>Carica file, Scatta o scansiona, oppure Condividi → Fortress da WhatsApp, Gmail o File.</p></div>
+      <div class="step" role="listitem"><div class="n">2 · Subito, da sola</div><h3>Oscuramento</h3><p>I dati personali diventano <code>[PERSONA 1]</code>, <code>[OMISSIS]</code>.</p></div>
+      <div class="step" role="listitem"><div class="n">3 · Documento</div><h3>Analizza</h3><p>Il programma riconosce il tipo di atto e fa i controlli; l'AI spiega.</p></div>
+      <div class="step" role="listitem"><div class="n">4 · Report</div><h3>Quale versione?</h3><p>Completo con i nomi veri, o Oscurato. Decidi tu, ogni volta.</p></div>
+      <div class="step" role="listitem"><div class="n">5 · Dal report</div><h3>Ascolta, chiedi, esporta</h3><p>Voce sul telefono, chat sull'atto, PDF o Word.</p></div>
+    </div>
+    <div class="on"><span><b>Sul telefono:</b> documenti, analisi, chat, voce, norme.</span><span><b>Su internet:</b> solo gli scaricamenti e ciò che scegli tu (cap. 1).</span></div>
+  </div>
+</header>
+
+<style>
+.chap{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.chap .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:thin}
+.chap a{flex:none;padding:8px 12px;min-height:40px;display:flex;align-items:center;font-size:14px;text-decoration:none;color:var(--soft);border-radius:6px;white-space:nowrap}
+.chap a:hover,.chap a:focus-visible{color:var(--ink);background:var(--panel);outline:none}
+@media(max-width:900px){.chap{position:static}}
+</style>
+<nav class="chap" aria-label="Capitoli"><div class="scroll">
+  <a href="#cose">1 Che cos'è</a><a href="#avvio">2 Primo avvio</a><a href="#caricare">3 Caricare</a><a href="#oscuramento">4 Oscuramento</a><a href="#analisi">5 Analisi</a><a href="#report">6 Report</a><a href="#versione">7 Completo o Oscurato</a><a href="#ascoltare">8 Ascoltare</a><a href="#chat">9 Chat</a><a href="#archivio">10 Archivio</a><a href="#esportare">11 Esportare</a><a href="#norme">12 Norme e strumenti</a><a href="#impostazioni">13 Impostazioni</a><a href="#sicurezza">14 Sicurezza</a><a href="#tempi">15 Tempi</a><a href="#non-fa">16 Che cosa non fa</a><a href="#domande">17 Domande</a><a href="#prova">18 La prova</a>
+</div></nav>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 64px}
+section{padding-top:clamp(32px,4vw,52px);border-bottom:1px solid var(--line);padding-bottom:clamp(24px,3vw,36px)}
+section>h2{font-size:clamp(26px,3.2vw,34px);display:flex;gap:14px;align-items:baseline}
+section>h2 .k{color:var(--gold-ink);font-size:.8em;font-weight:700;flex:none}
+h3{font-size:20px;margin:26px 0 6px}
+.lead{font-size:18.5px;color:var(--soft);margin-top:10px}
+.box{border-left:4px solid var(--gold);background:var(--panel);padding:12px 16px;margin:16px 0;max-width:72ch}
+.box b:first-child{display:block;margin-bottom:2px}
+.box.warn{border-color:var(--warn);background:var(--warnbg)}
+.box.warn b:first-child{color:var(--warn)}
+.box p{margin:4px 0}
+ol.steps{counter-reset:s;list-style:none;padding:0;max-width:72ch}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 10px 46px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#0b1324;font-weight:700;display:grid;place-items:center;font-size:15px}
+table{border-collapse:collapse;width:100%;max-width:900px;margin:14px 0;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--soft);font-weight:600}
+.k-ui{font-weight:650}
+code{font-size:.92em;overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 40px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-size:13px}.stack td:empty{display:none}}
+</style>
+<main>
+
+<section id="cose">
+  <h2><span class="k">1</span>Che cos'è Fortress</h2>
+  <p class="lead">Fortress ti aiuta nei lavori lunghi e ripetitivi su un atto: capire di che cosa parla, chi sono le parti, quali date, importi e norme contiene, quali controlli fare e quali passi valutare.</p>
+  <h3>Il principio: tutto resta sul telefono</h3>
+  <p>L'intelligenza artificiale è installata sul telefono. Quando analizzi un documento il testo non parte verso internet e non passa da server di Consentify né di altri.</p>
+  <div class="box"><b>La promessa, in parole precise</b><p>«Nessun dato dei tuoi documenti lascia il telefono, salvo quando scegli tu di condividerlo o salvarlo nel cloud.»</p></div>
+  <p>Internet serve solo per:</p>
+  <ul>
+    <li>scaricare la prima volta il modello AI, il riconoscimento dei nomi e la voce (da Hugging Face);</li>
+    <li>aggiornare le norme (da Normattiva escono solo i riferimenti degli atti normativi, mai i tuoi documenti);</li>
+    <li>aprire i portali di giurisprudenza, quando lo chiedi tu;</li>
+    <li>lo <strong>scanner di Google</strong>, se lo scegli: le foto sono elaborate sul telefono e non vanno a Google, che riceve solo statistiche tecniche sul funzionamento dello scanner;</li>
+    <li>la segnalazione di un problema, solo se la invii tu;</li>
+    <li>Google Play, per installare e aggiornare l'app.</li>
+  </ul>
+  <p>La licenza si controlla sul telefono, senza internet.</p>
+  <h3>Il compromesso, detto onestamente</h3>
+  <p>Un telefono non ha la potenza dei grandi servizi online: Fortress è più lento e le sue risposte sono più semplici. In cambio il segreto professionale resta dov'è, nella tua tasca.</p>
+  <h3>Chi decide resta l'avvocato</h3>
+  <p>I fatti dell'atto, le norme citate e i controlli della scheda li fa il programma con regole fisse; riassunti, valutazioni e suggerimenti li scrive l'intelligenza artificiale e vanno controllati. La legge 132/2025 (art. 13) lo dice chiaramente: nelle professioni intellettuali l'AI serve ad attività strumentali e di supporto, e il professionista informa il cliente del suo utilizzo.</p>
+  <div class="box warn"><b>Attenzione</b><p>L'intelligenza artificiale può sbagliare: un fatto letto male, una data scambiata, una conclusione affrettata. Ogni volta che un risultato serve per una decisione, verifica sull'atto originale.</p></div>
+</section>
+
+<section id="avvio">
+  <h2><span class="k">2</span>Primo avvio</h2>
+  <h3>Installazione</h3>
+  <ol class="steps">
+    <li>Apri il link di invito che hai ricevuto e tocca <span class="k-ui">Diventa un tester</span>.</li>
+    <li>Installa Fortress dal Play Store, come una normale app. Gli aggiornamenti arrivano dal Play Store e non riscaricano modello e voce.</li>
+    <li>Alla prima apertura leggi <span class="k-ui">Prima di iniziare</span>: il vantaggio (tutto sul telefono), il limite (più lento di un servizio online) e la stima dei tempi sul tuo telefono. La ritrovi in Impostazioni.</li>
+    <li>Inserisci il <strong>codice di licenza</strong> che hai ricevuto con l'invito (puoi incollarlo dagli appunti).</li>
+  </ol>
+  <div class="box"><b>Requisiti</b><p>Android 10 o più recente, a 64 bit. Servono almeno 6 GB di memoria (RAM); <strong>consigliati 8 GB</strong>. Con 6 GB funziona, ma più lentamente e senza garanzie.</p></div>
+  <h3>Lo scaricamento dell'intelligenza artificiale</h3>
+  <p>La prima volta l'app scarica il modello <strong>Consentify Base</strong> (circa 2,6 GB, insieme ai dati per riconoscere i nomi) e la voce per la lettura ad alta voce (circa 450 MB). Si fa una volta sola: usa il Wi-Fi, con una linea lenta può durare più di mezz'ora.</p>
+  <div class="box"><b>Da sapere</b><p>Servono circa 3 GB liberi. Lo spazio si vede in Impostazioni → Modello AI.</p></div>
+  <h3>Se la licenza scade</h3>
+  <p>L'app resta in <strong>sola lettura</strong>: i documenti e i report che hai si aprono, si ascoltano e si esportano; per caricare documenti nuovi e fare nuove analisi serve una licenza attiva.</p>
+</section>
+
+<section id="caricare">
+  <h2><span class="k">3</span>Caricare un documento</h2>
+  <p class="lead">Dalla Home, nel riquadro «Analizza un documento», hai tre strade.</p>
+  <ol class="steps">
+    <li><span class="k-ui">Carica file</span> — PDF, Word (.doc, .docx) o foto già presenti nel telefono, anche dal cloud tramite il selettore di sistema.</li>
+    <li><span class="k-ui">Scatta o scansiona</span> — acquisisci l'atto pagina per pagina, con lo scanner di Google o con la fotocamera di Fortress (vedi sotto).</li>
+    <li><span class="k-ui">Condividi → Fortress</span> — da WhatsApp, Gmail, File o qualsiasi app: apri l'allegato, tocca Condividi e scegli Fortress. È il modo più rapido quando il cliente o la cancelleria ti mandano un atto.</li>
+  </ol>
+  <h3>Due modi di fotografare</h3>
+  <p>Si sceglie in <strong>Impostazioni → Scansione dei documenti</strong>:</p>
+  <table class="stack"><thead><tr><th>Modo</th><th>Come funziona</th><th>Quando sceglierlo</th></tr></thead><tbody>
+    <tr><td class="k-ui">Scanner Google (consigliato)</td><td>Trova i bordi del foglio, scatta da solo, raddrizza e fa più pagine di seguito. Lavora sul telefono: le foto non vanno a Google.</td><td>Per la maggior parte degli atti. Se il telefono non ha i servizi Google si apre da sola la fotocamera di Fortress.</td></tr>
+    <tr><td class="k-ui">Fotocamera di Fortress</td><td>Un riquadro verticale a forma di foglio: il bordo diventa <strong>verde</strong> quando la foto è nitida e ferma e scatta da solo, <strong>rosso</strong> quando non lo è. La foto salvata è quello che vedi nel riquadro.</td><td>Per i documenti più delicati: lo scanner di Google è un'app di Google, che Fortress non può proteggere dalle schermate.</td></tr>
+  </tbody></table>
+  <div class="box"><b>Consigli per le foto</b><p>Luce uniforme, foglio intero e allineato al riquadro, telefono parallelo al foglio. Il PDF originale dà sempre risultati migliori di una foto. L'app rifiuta le foto troppo sfocate o scure e raddrizza da sola le pagine storte.</p></div>
+  <h3>Più pagine</h3>
+  <p>Se carichi più foto o più file insieme, l'app li mostra come pagine: puoi riordinarle o toglierne una. Alla fine diventano un unico documento.</p>
+  <div class="box"><b>File ricevuti con Condividi</b><p>Vengono letti e poi cancellati subito dalla memoria temporanea dell'app: il documento resta solo nell'archivio cifrato di Fortress. L'originale resta dov'era (per esempio nella chat di WhatsApp).</p></div>
+  <h3>Atti firmati (.p7m) e PEC</h3>
+  <p>Fortress apre da solo le buste firmate digitalmente (.p7m), anche una dentro l'altra, e le PEC: di una PEC mostra l'elenco degli allegati e spunti quelli da aprire; le ricevute tecniche non compaiono fra i documenti. Per ogni busta firmata mostra il nome scritto nel certificato, chi lo ha emesso, la data della firma e se il documento è rimasto uguale a quando è stato firmato.</p>
+  <p>Con <span class="k-ui">Verifica con l'app ufficiale</span> scegli un'app del telefono (quelle dei certificatori sono in cima) e il file va solo a quella. Tornato su Fortress, puoi dichiarare la firma regolare: la scheda scrive «dichiarata regolare dall'avvocato», con data, ora e impronta. È una tua dichiarazione, non un giudizio dell'app.</p>
+  <div class="box warn"><b>Attenzione</b><p>Fortress non dice che una firma è valida: controlla solo che il documento non sia cambiato. Nome e certificatore sono quelli scritti nel certificato, non verificati. Le firme dentro un PDF (PAdES) e le firme XML non vengono controllate; per la validità legale usa un verificatore ufficiale.</p></div>
+</section>
+
+<section id="oscuramento">
+  <h2><span class="k">4</span>L'oscuramento dei dati</h2>
+  <p class="lead">Appena carichi un documento, Fortress ne prepara una versione oscurata, in cui i dati personali sono sostituiti da segnaposto. L'intelligenza artificiale lavora su questa.</p>
+  <table class="stack"><thead><tr><th>Dato</th><th>Come appare</th></tr></thead><tbody>
+    <tr><td>Nomi e cognomi di persone (anche stranieri, con titoli, in maiuscolo, nelle firme)</td><td><code>[PERSONA 1]</code>, <code>[PERSONA 2]</code>… la stessa persona ha sempre lo stesso numero</td></tr>
+    <tr><td>Codice fiscale, IBAN, telefono, email, indirizzi, date e luoghi di nascita</td><td><code>[OMISSIS]</code></td></tr>
+    <tr><td>Firme a mano e timbri nelle foto</td><td><code>[firma]</code>, <code>[timbro]</code></td></tr>
+    <tr><td>Nomi delle società che contengono il nome di una persona (con l'opzione accesa: tutte le società)</td><td><code>[SOCIETÀ 1]</code>… il nome intero, mai a pezzi</td></tr>
+  </tbody></table>
+  <p>Tre interruttori in Impostazioni decidono i casi dubbi:</p>
+  <ul>
+    <li><span class="k-ui">Lascia in chiaro magistrati e avvocati</span> — spento: giudici e colleghi sono oscurati come tutti gli altri.</li>
+    <li><span class="k-ui">Oscura anche i numeri di ruolo e di pratica</span> — spento: «R.G. n. 1234/2024» resta leggibile.</li>
+    <li><span class="k-ui">Oscura anche le società</span> — spento: il nome di una ditta resta in chiaro, tranne quando contiene il nome di una persona (per esempio «Mario Rossi S.r.l.», o il cognome di una persona citata nell'atto): allora diventa <code>[SOCIETÀ n]</code> per intero. Acceso: tutte le società diventano <code>[SOCIETÀ n]</code>.</li>
+  </ul>
+  <p>Quando vuoi vedere, ascoltare o esportare con i nomi veri, il programma li rimette al loro posto sul telefono (capitolo 7).</p>
+  <div class="box warn"><b>Oscurato non vuol dire anonimo</b><p>Fatti, date, luoghi e svolgimento della vicenda possono far risalire al caso reale. Tratta anche i documenti oscurati con la riservatezza dei fascicoli e non inviarli mai a servizi di intelligenza artificiale online.</p></div>
+  <div class="box"><b>Controlla sempre prima di inviare</b><p>L'oscuramento automatico è accurato ma non infallibile: un nome scritto in modo insolito può sfuggire. Prima di mandare a terzi un documento oscurato, scorrilo. Un dato sfuggito è la segnalazione più preziosa che puoi farci.</p></div>
+</section>
+
+<section id="analisi">
+  <h2><span class="k">5</span>L'analisi</h2>
+  <p class="lead">Con un documento aperto tocca <span class="k-ui">Analizza</span>: il pulsante mostra già la stima, per esempio «Analizza · circa 1 min».</p>
+  <h3>I controlli del programma</h3>
+  <p>Per molti tipi di atto (precetto, verbali della strada, pignoramenti, provvedimenti amministrativi e altri) l'app riconosce il tipo, per esempio «Riconosciuto come: Atto di precetto», e fa da sé i controlli della sua scheda: giudice competente, termini, scadenze già passate, importi, con la norma e la frase dell'atto da cui li ha presi. L'AI spiega e riassume, ma i controlli li fa il programma.</p>
+  <h3>Puoi spegnere lo schermo</h3>
+  <p>Il lavoro continua a schermo spento e con il telefono in tasca. Una notifica mostra a che punto è e ha il tasto Ferma. Nel pannello che compare quando parte l'analisi puoi accendere <span class="k-ui">Avvisami quando un lavoro lungo è finito</span>: il telefono ti avvisa quando il report è pronto, e dalla notifica puoi anche toccare <span class="k-ui">Ascolta</span> (capitolo 8).</p>
+  <div class="box"><b>Telefoni Xiaomi</b><p>Per vedere la notifica anche a telefono bloccato va abilitata una volta: Schermata di blocco → Mostra tutto. L'app te lo ricorda e apre la pagina giusta.</p></div>
+  <h3>Se il lavoro si interrompe</h3>
+  <p>Se il telefono chiude l'app a metà (batteria, memoria), alla riapertura trovi «Riprendi da dove eri» oppure «Butta via»: il lavoro già fatto è salvato in forma cifrata.</p>
+  <p>Una sola intelligenza artificiale alla volta: mentre gira un'analisi, la chat aspetta e lo dice.</p>
+</section>
+
+<section id="report">
+  <h2><span class="k">6</span>Leggere il report</h2>
+  <p class="lead">Il report è diviso in parti, e ognuna dice chi l'ha scritta.</p>
+  <table class="stack"><thead><tr><th>Parte</th><th>Chi la scrive</th><th>Quanto fidarsi</th></tr></thead><tbody>
+    <tr><td>Fatti dell'atto: tipo, parti, date, importi</td><td>il programma, letti dall'atto</td><td>alta, ma controlla le date</td></tr>
+    <tr><td>Controlli della scheda</td><td>il programma, con la norma e la frase dell'atto</td><td>alta, ma la decorrenza va confermata da te</td></tr>
+    <tr><td>Norme citate, con la data di vigenza</td><td>il programma, verificate sull'archivio</td><td>alta: esistono e sono citate nell'atto</td></tr>
+    <tr><td>Sintesi, rischi, prossimi passi</td><td>l'intelligenza artificiale</td><td>spunti da valutare, non conclusioni</td></tr>
+  </tbody></table>
+  <h3>Parole sottolineate</h3>
+  <p>Se l'AI scrive male un termine giuridico («condena»), il programma lo sottolinea: toccandolo scegli Correggi (propone «condanna») o Lascia. Nessuna correzione avviene senza di te.</p>
+  <h3>Risposta accorciata</h3>
+  <p>Se l'AI arriva al limite di memoria del telefono prima di finire, compare un riquadro con il tasto <span class="k-ui">Continua</span>: riprende da dove si era fermata.</p>
+</section>
+
+<style>
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:18px 0;max-width:980px}
+.flow .f{flex:1 1 170px;padding:12px 14px;background:var(--panel);border-top:3px solid var(--gold)}
+.flow .f b{display:block;font-size:15.5px}
+.flow .f span{font-size:14.5px;color:var(--soft)}
+.flow .a{flex:none;align-self:center;color:var(--gold-ink);font-weight:700}
+@media(max-width:600px){.flow .a{display:none}}
+</style>
+<section id="versione">
+  <h2><span class="k">7</span>Completo o Oscurato: decidi tu</h2>
+  <p class="lead">Ogni volta che vuoi vedere, ascoltare, esportare o condividere un documento o un report, Fortress apre una finestra: «Quale versione?».</p>
+  <div class="flow" aria-label="Schema della scelta della versione">
+    <div class="f"><b>Vedi, Ascolta, Esporta</b><span>da report, documento o archivio</span></div><div class="a" aria-hidden="true">→</div>
+    <div class="f"><b>Quale versione?</b><span>nessuna preselezionata</span></div><div class="a" aria-hidden="true">→</div>
+    <div class="f"><b>Completo</b><span>i nomi veri, rimessi dal programma sul telefono</span></div>
+    <div class="f"><b>Oscurato</b><span>con <code>[PERSONA n]</code> e <code>[OMISSIS]</code></span></div>
+  </div>
+  <p>Finché non scegli, il testo non si vede ed Esporta resta spento: sei un professionista, scegli tu che cosa leggere, dove e con chi. Il nome del file dice sempre quale versione contiene: <code>…_COMPLETO.pdf</code> oppure <code>…_OSCURATO.pdf</code>.</p>
+  <h3>«Ricorda la mia scelta»</h3>
+  <p>In Impostazioni → Privacy e dati puoi far ricordare all'app la tua scelta abituale. È spenta di partenza; anche accesa, puoi sempre cambiare versione.</p>
+  <div class="box warn"><b>Attenzione</b><p>La versione Completo contiene dati personali in chiaro: l'app te lo ricorda prima di esportarla o condividerla.</p></div>
+</section>
+
+<section id="ascoltare">
+  <h2><span class="k">8</span>Ascoltare un testo</h2>
+  <p class="lead">Fortress legge ad alta voce un documento, un report o una risposta con una voce italiana che funziona sul telefono, senza internet.</p>
+  <ol class="steps">
+    <li>Apri il report o il documento e tocca <span class="k-ui">Ascolta</span>.</li>
+    <li>Nella finestra scegli <span class="k-ui">Completo</span> o <span class="k-ui">Oscurato</span> (o Annulla). La prima volta la voce impiega qualche secondo a prepararsi.</li>
+    <li>Scegli la velocità: 0,75× · 1× · 1,25× · 1,5×.</li>
+  </ol>
+  <h3>Dalla notifica di fine lavoro</h3>
+  <div class="flow" aria-label="Schema dell'ascolto dalla notifica">
+    <div class="f"><b>Notifica: report pronto</b><span>tocca Ascolta</span></div><div class="a" aria-hidden="true">→</div>
+    <div class="f"><b>Sblocca il telefono</b><span>PIN o impronta: prima non legge niente</span></div><div class="a" aria-hidden="true">→</div>
+    <div class="f"><b>Si apre il report</b><span>con la scelta della versione</span></div><div class="a" aria-hidden="true">→</div>
+    <div class="f"><b>Lettura</b><span>il tasto vale una volta</span></div>
+  </div>
+  <h3>Mentre ascolti</h3>
+  <ul>
+    <li>Puoi spegnere lo schermo o usare altre app: la lettura continua.</li>
+    <li>Pausa, riprendi e ferma sono nella barra «In lettura» in alto in ogni schermata, nella notifica e nella schermata di blocco.</li>
+    <li>Con la <strong>Modalità udienza</strong> (Impostazioni) la lettura si ferma se stacchi le cuffie. La riga «La voce uscirà da: …» dice dove esce il suono, e con Cambia uscita lo sposti.</li>
+  </ul>
+  <p>Il programma prepara il testo per la voce: legge «articolo seicentoquaranta del codice penale» invece di «art. 640 c.p.», gli importi in euro, le date per esteso, «persona uno» al posto di <code>[PERSONA 1]</code>, e salta i pezzi illeggibili delle foto (timbri, firme) dicendo una volta «parte non leggibile».</p>
+  <div class="box warn"><b>La voce non è perfetta</b><p>Qualche parola latina, una sigla o un accento possono suonare strani. Segnalaci le parole lette male: ci aiuta molto.</p></div>
+</section>
+
+<section id="chat">
+  <h2><span class="k">9</span>La chat sul documento</h2>
+  <p>Dalla scheda Chat fai domande libere. Con un documento aperto le domande riguardano quel documento: «Quali sono i termini e le scadenze?», «Riassumi il documento», «Chi è il ricorrente?». In basso trovi alcune domande già pronte.</p>
+  <ul>
+    <li>Con un documento aperto la prima risposta arriva dopo circa mezzo minuto: il modello legge l'atto una volta. Le domande dopo, sullo stesso documento, sono molto più rapide.</li>
+    <li><span class="k-ui">Ferma</span> interrompe la risposta; quello che è già arrivato resta. Se lo premi mentre il modello sta ancora leggendo l'atto, la lettura si completa comunque e resta pronta per la domanda dopo.</li>
+    <li>Puoi spegnere lo schermo: alla riaccensione trovi la risposta intera. <span class="k-ui">Copia</span> copia la risposta senza simboli di formattazione.</li>
+  </ul>
+  <div class="box warn"><b>Attenzione</b><p>La chat può rispondere con sicurezza anche quando sbaglia. Per tutto ciò che conta, verifica sull'atto.</p></div>
+</section>
+
+<section id="archivio">
+  <h2><span class="k">10</span>L'Archivio</h2>
+  <p>Ogni analisi viene salvata nell'Archivio, cifrato sul telefono. Dall'Archivio puoi:</p>
+  <ul>
+    <li>cercare per nome del file e anche dentro il testo dei report;</li>
+    <li>aprire un elemento e passare fra le linguette Report e Documento;</li>
+    <li>ascoltare, copiare ed esportare, sempre dopo la scelta Completo o Oscurato;</li>
+    <li>eliminare un elemento: l'eliminazione è definitiva.</li>
+  </ul>
+  <p>Il report che stai guardando non sparisce se passi alla chat o a un'altra schermata, né se chiudi e riapri l'app.</p>
+</section>
+
+<section id="esportare">
+  <h2><span class="k">11</span>Esportare e condividere</h2>
+  <ol class="steps">
+    <li>Scegli il formato: PDF o Word (.docx).</li>
+    <li>Scegli la versione: Oscurato o Completo.</li>
+    <li><span class="k-ui">Salva</span> (nella cartella scelta in Impostazioni → Dove salvare; di partenza Documenti/Fortress), <span class="k-ui">Salva in…</span> (scegli tu la cartella, anche nel cloud) oppure <span class="k-ui">Condividi</span> (email, WhatsApp e le altre app).</li>
+  </ol>
+  <div class="box warn"><b>Quando un file esce dal telefono</b><p>Salvare nel cloud o condividere fa uscire il documento dal telefono: è una tua scelta, e l'app te lo chiede prima. Non caricare mai i documenti, nemmeno oscurati, su servizi di intelligenza artificiale online.</p></div>
+</section>
+
+<section id="norme">
+  <h2><span class="k">12</span>Le norme e gli strumenti del mestiere</h2>
+  <h3>Le norme sul telefono</h3>
+  <p>Fortress contiene un archivio di norme che funziona senza internet: Costituzione, codici civile e penale, codici di procedura e altre leggi, ciascun articolo con la data di vigenza. Cerchi per parola o per numero («caparra», «art. 1385»). Le norme citate nei report vengono verificate su questo archivio.</p>
+  <p>Per l'aggiornamento scegli: automatico, chiedi o mai. Verso Normattiva vanno solo i riferimenti degli atti normativi.</p>
+  <div class="box warn"><b>Attenzione</b><p>L'archivio contiene le norme, non la giurisprudenza: per orientamenti e sentenze restano necessarie le tue banche dati.</p></div>
+  <h3>Calcolare un termine</h3>
+  <p>Dalla Home, in Strumenti del mestiere, apri <span class="k-ui">Calcola un termine</span>: data da cui decorre, quanti giorni, mesi, anni o ore, in avanti o a ritroso. L'app tiene conto del giorno iniziale escluso, dei mesi secondo il calendario, della scadenza di sabato o festiva spostata al primo giorno utile, della sospensione feriale dal 1° al 31 agosto, delle festività nazionali (compreso il 4 ottobre dal 2026) e della PEC ricevuta dopo le 21. Sotto il risultato, «Come l'ho calcolato» mostra ogni passaggio con la sua norma.</p>
+  <div class="box warn"><b>Attenzione</b><p>È un calcolo di aiuto: verifica sempre il termine. L'app non decide se alla tua materia si applica la sospensione feriale («Quando non si applica?» elenca le esclusioni). Per i termini a ritroso che cadono di sabato o in un festivo dà sempre la data più anticipata e te lo dice.</p></div>
+  <h3>Date e scadenze dell'atto</h3>
+  <p>Sotto il testo di un documento, «Date e scadenze» elenca le date con il tipo probabile («probabile udienza», «probabile notifica») e le parole che l'hanno fatto scegliere; le scadenze già passate sono segnate come tali. Per ogni riga: Cambia tipo, Calcola un termine da qui, Aggiungi al calendario (sei tu a salvare l'evento, che contiene solo «Udienza», «Scadenza» o «Notifica» e un tuo riferimento facoltativo, mai dati del cliente).</p>
+  <h3>Sentenze citate e giurisprudenza</h3>
+  <p>«Sentenze citate» riconosce senza AI le pronunce citate nell'atto (Cassazione, Corte costituzionale, Consiglio di Stato e TAR, merito, Corte di giustizia UE, Corte europea) e apre il sito ufficiale nel tuo browser. In Strumenti del mestiere → <span class="k-ui">Giurisprudenza</span> trovi i portali ufficiali; da un documento, «Cerca giurisprudenza» propone parole di ricerca prese dall'atto e scarta quelle che sembrano dati personali. Ai siti arrivano solo gli estremi pubblici o le parole che approvi tu; Fortress non legge le pagine dei portali.</p>
+</section>
+
+<style>
+.tree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 34px;margin:18px 0;max-width:1100px}
+.tree h4{margin:0 0 6px;font-size:13.5px;letter-spacing:.04em;color:var(--gold-ink)}
+.tree ul{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line)}
+.tree li{padding:5px 0;font-size:15.5px;line-height:1.35}
+.tree li span{display:block;font-size:13.5px;color:var(--soft)}
+@media(max-width:900px){.tree{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tree{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="impostazioni">
+  <h2><span class="k">13</span>Impostazioni: la mappa</h2>
+  <p class="lead">Dalla Home tocca Impostazioni. Le voci sono raggruppate così.</p>
+  <div class="tree">
+    <div><h4>STRUMENTI</h4><ul>
+      <li>Modello AI<span>modello in uso, memoria e spazio, tempi stimati, voce</span></li>
+      <li>Norme (Costituzione e codici)<span>archivio delle norme e aggiornamento</span></li>
+      <li>Calcola un termine</li>
+      <li>Dove salvare<span>la cartella di Salva</span></li>
+      <li>Memory Vault<span>i tuoi standard: clausole e criteri di revisione</span></li>
+      <li>Modalità udienza<span>uscita audio e pausa quando stacchi le cuffie</span></li>
+      <li>Collega al PC<span>in arrivo</span></li>
+      <li>Rivedi la guida · Prima di iniziare</li>
+    </ul></div>
+    <div><h4>SCANSIONE E OSCURAMENTO</h4><ul>
+      <li>Scansione dei documenti<span>Scanner Google o Fotocamera di Fortress</span></li>
+      <li>Lascia in chiaro magistrati e avvocati</li>
+      <li>Oscura anche i numeri di ruolo e di pratica</li>
+      <li>Oscura anche le società</li>
+      <li>Aspetto → Animazioni</li>
+    </ul></div>
+    <div><h4>ACCOUNT E DATI</h4><ul>
+      <li>Licenza<span>stato e codice</span></li>
+      <li>Privacy e dati<span>blocco dell'app, proteggi lo schermo, tastiera in incognito, Ricorda la mia scelta, porta l'archivio, Gestione dati → Elimina tutti i documenti</span></li>
+    </ul></div>
+    <div><h4>INFORMAZIONI LEGALI</h4><ul>
+      <li>Termini di servizio · Privacy policy</li>
+      <li>Licenze<span>i programmi di terzi usati da Fortress</span></li>
+      <li>Guida operativa</li>
+      <li>Informativa per i tuoi clienti<span>capitolo 14</span></li>
+      <li>Contatti</li>
+    </ul></div>
+    <div><h4>IN CIMA ALLA PAGINA</h4><ul>
+      <li>Segnala un problema o un'idea<span>parte solo se la invii tu (capitolo 18)</span></li>
+    </ul></div>
+  </div>
+  <div class="box"><b>Notifiche di fine lavoro</b><p>Si accendono dal pannello che compare quando parte un'analisi (capitolo 5): Android ti chiede il permesso. Non contengono mai testo dei documenti. Lì trovi anche la guida per i telefoni che fermano le app (Xiaomi e simili).</p></div>
+</section>
+
+<section id="sicurezza">
+  <h2><span class="k">14</span>Sicurezza e riservatezza</h2>
+  <table class="stack"><thead><tr><th>Che cosa</th><th>Come è protetto</th></tr></thead><tbody>
+    <tr><td>Documenti, report, conversazioni</td><td>Cifrati (AES-256) con una chiave custodita nel componente di sicurezza del telefono: copiando i file su un altro apparecchio non si leggono.</td></tr>
+    <tr><td>Lavori in corso a schermo spento</td><td>Salvati cifrati con la stessa protezione.</td></tr>
+    <tr><td>Backup automatico di Android</td><td>Disattivato per Fortress: l'archivio non finisce nel cloud di Google.</td></tr>
+    <tr><td>Notifiche</td><td>Solo frasi generiche («Analisi in corso»), mai contenuti.</td></tr>
+    <tr><td>Schermate e app recenti</td><td><strong>Proteggi lo schermo</strong>, acceso di partenza: niente screenshot né anteprime nelle app recenti.</td></tr>
+    <tr><td>Tastiera e appunti</td><td><strong>Tastiera in incognito</strong>, accesa di partenza: la tastiera non impara le parole che scrivi. Il testo copiato da Fortress si toglie dagli appunti dopo poco.</td></tr>
+    <tr><td>Blocco dell'app</td><td>Con impronta o PIN, spento di partenza; dopo alcuni minuti di inattività. È un blocco dell'interfaccia: la chiave dell'archivio si apre comunque solo a telefono sbloccato.</td></tr>
+  </tbody></table>
+  <div class="box warn"><b>L'archivio vive solo su questo telefono</b><p>Proprio perché non c'è backup nel cloud, se disinstalli l'app, resetti o cambi telefono l'archivio si perde, a meno che tu non l'abbia esportato prima. Durante la prova usa documenti di cui hai comunque l'originale.</p></div>
+  <h3>Porta l'archivio su un altro telefono</h3>
+  <p>In Privacy e dati, l'esportazione crea un file <code>.fortress</code> cifrato con una tua password, da reimportare sul telefono nuovo. Regge anche archivi grandi. Dopo averlo scritto Fortress lo rilegge e controlla che sia completo; se l'importazione si interrompe (password sbagliata, file incompleto) l'archivio resta com'era prima. Se dimentichi la password, il file non si potrà più aprire.</p>
+  <h3>Eliminare tutto</h3>
+  <p>In Privacy e dati → Gestione dati, <span class="k-ui">Elimina tutti i documenti</span> toglie documenti, report, conversazioni, lavori in corso e cartelle di salvataggio ricordate. La licenza resta attiva.</p>
+  <h3>L'informativa per i tuoi clienti</h3>
+  <p>La legge 132/2025 (art. 13) chiede di informare il cliente dell'uso di sistemi di intelligenza artificiale. In Informazioni legali → <span class="k-ui">Informativa per i tuoi clienti</span> trovi un modello da completare con studio, professionista, luogo e data, da modificare se serve e da salvare in PDF o Word.</p>
+  <div class="box warn"><b>Attenzione</b><p>Il testo salvato è un modello per tutti i clienti: non scriverci dati di un cliente.</p></div>
+</section>
+
+<section id="tempi">
+  <h2><span class="k">15</span>Tempi: che cosa aspettarsi</h2>
+  <p>I tempi dipendono dalla lunghezza dell'atto e dalla potenza del telefono. Indicazioni misurate su un telefono Android di fascia media con 8 GB; su telefoni più vecchi o con meno memoria possono essere anche tre o quattro volte più lunghi.</p>
+  <table class="stack"><thead><tr><th>Operazione</th><th>Tempo indicativo</th></tr></thead><tbody>
+    <tr><td>Analisi di un atto di poche pagine</td><td>circa mezzo minuto</td></tr>
+    <tr><td>Analisi di un documento lungo (50 pagine)</td><td>circa un minuto e mezzo</td></tr>
+    <tr><td>Chat con documento aperto, prima risposta</td><td>circa mezzo minuto</td></tr>
+    <tr><td>Chat, domande successive sullo stesso atto</td><td>circa 10 secondi</td></tr>
+    <tr><td>Lettura ad alta voce</td><td>parte dopo 2 o 3 secondi</td></tr>
+  </tbody></table>
+  <p>Prima di avviare un'analisi l'app mostra la stima sul tuo telefono. Puoi spegnere lo schermo e fare altro.</p>
+</section>
+
+<section id="non-fa">
+  <h2><span class="k">16</span>Che cosa NON fa</h2>
+  <ul>
+    <li>Non decide al posto tuo e non firma, deposita o invia nulla da sola.</li>
+    <li>Non cerca da sola sentenze su internet: apre i portali ufficiali quando lo chiedi tu e non ne legge le pagine.</li>
+    <li>Non garantisce che riassunti e valutazioni siano esatti: sono spunti da verificare.</li>
+    <li>Non rende anonimo un documento: lo oscura (capitolo 4).</li>
+    <li>Non verifica la validità delle firme digitali (capitolo 3).</li>
+    <li>Non salva l'archivio nel cloud e non lo sincronizza fra apparecchi.</li>
+    <li>Non è veloce come un servizio online: è il prezzo della riservatezza.</li>
+    <li>Nella versione di prova non ci sono ancora il programma per PC e il collegamento telefono–PC.</li>
+  </ul>
+</section>
+
+<style>
+details{border-bottom:1px solid var(--line);max-width:820px}
+summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px;list-style-position:outside}
+summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+details p{margin:0 0 14px}
+</style>
+<section id="domande">
+  <h2><span class="k">17</span>Domande frequenti</h2>
+  <details><summary>Posso usare l'app senza internet?</summary><p>Sì, dopo il primo scaricamento: analisi, chat, voce e norme funzionano anche in aereo.</p></details>
+  <details><summary>Il telefono si scalda o consuma batteria.</summary><p>È normale durante un'analisi lunga: il telefono lavora a pieno ritmo. Per gli atti lunghi tienilo in carica.</p></details>
+  <details><summary>Ho chiuso l'app durante un'analisi. L'ho persa?</summary><p>No: alla riapertura trovi «Riprendi da dove eri». Se il lavoro era finito, il report è nell'Archivio.</p></details>
+  <details><summary>Perché non vedo la notifica a telefono bloccato?</summary><p>Sui telefoni Xiaomi va abilitata una volta: Schermata di blocco → Mostra tutto (capitolo 5). Controlla anche di aver acceso «Avvisami quando un lavoro lungo è finito».</p></details>
+  <details><summary>Che cosa succede quando scade la licenza?</summary><p>L'app resta in sola lettura: apri, ascolti ed esporti quello che hai; per documenti e analisi nuove serve una licenza attiva.</p></details>
+  <details><summary>Un nome non è stato oscurato.</summary><p>Non inviare quel documento oscurato e segnalacelo senza mandarci il documento: basta descrivere il caso, per esempio «cognome in una firma in fondo all'atto».</p></details>
+  <details><summary>La risposta si interrompe a metà.</summary><p>Usa Continua nel riquadro che compare sotto la risposta.</p></details>
+  <details><summary>Perché l'AI lavora sul testo oscurato se è tutto sul telefono?</summary><p>È una scelta prudente per questa prima versione. Ci interessa la tua opinione: preferiresti che lavorasse sul testo completo, che resterebbe comunque sul telefono?</p></details>
+  <details><summary>Posso usarla su un secondo telefono o su iPhone?</summary><p>Durante la prova: un telefono Android. Le versioni per iPhone e per PC arriveranno dopo.</p></details>
+  <details><summary>Che cosa vede Consentify di quello che faccio?</summary><p>Nulla dei tuoi documenti. Riceviamo solo ciò che decidi di scriverci.</p></details>
+</section>
+
+<section id="prova">
+  <h2><span class="k">18</span>La prova: come aiutarci</h2>
+  <p class="lead">La prova serve a capire se Fortress è davvero utile nel tuo lavoro. Le critiche valgono più dei complimenti.</p>
+  <h3>Prima settimana</h3>
+  <ul>
+    <li>Fai il primo giro con l'atto di prova che hai ricevuto con l'invito, poi usa Fortress sui documenti che vuoi: restano sul telefono.</li>
+    <li>Se vuoi verificarlo con i tuoi occhi: dopo aver scaricato modello e voce metti il telefono in <b>modalità aereo</b> e fai un'analisi. Fortress funziona lo stesso.</li>
+    <li>Prova l'analisi su un atto e confronta il risultato con la tua lettura.</li>
+    <li>Prova lo scanner o la fotocamera su un foglio stampato.</li>
+    <li>Prova Completo e Oscurato, l'ascolto (anche a schermo spento, con le cuffie) e l'esportazione in PDF.</li>
+    <li>Controlla con attenzione l'oscuramento: ogni dato sfuggito che ci segnali migliora l'app per tutti.</li>
+    <li>Per Google: tieni l'app installata per almeno 14 giorni e aprila ogni tanto.</li>
+  </ul>
+  <h3>Come segnalare un problema</h3>
+  <p>In Impostazioni → <span class="k-ui">Segnala un problema o un'idea</span> si prepara un messaggio che parte solo se lo invii tu. Scrivi dove eri e che cosa hai fatto, che cosa è successo e che cosa ti aspettavi; una foto dello schermo solo se non mostra dati dei clienti.</p>
+  <div class="box warn"><b>Mai dati dei clienti nelle segnalazioni</b><p>Non inviarci documenti, nomi o testi degli atti, nemmeno oscurati. Descrivi il caso a parole.</p></div>
+  <h3>Per Google Play</h3>
+  <p>Tieni l'app installata per almeno <strong>14 giorni</strong> e aprila ogni tanto: è la condizione perché Fortress possa uscire dalla prova.</p>
+  <h3>Alla fine della prova</h3>
+  <p>Ti faremo poche domande: quanto ti è stata utile, quanto tempo ti ha fatto risparmiare, che cosa ti è piaciuto di più e di meno, quale funzione manca, quale telefono e PC usi, e quanto saresti disposto a pagare. Le risposte sincere ci servono più di tutto.</p>
+</section>
+</main>
+
+<style>
+footer{background:var(--navy);color:#a6b0c3;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{max-width:1240px;margin:0 auto}
+footer b{color:var(--gold)}
+</style>
+<footer><div class="wrap"><b>Consentify Fortress</b> · guida della versione di prova · dicembre 2026 · le funzioni e le schermate possono cambiare. Questa pagina non usa cookie, statistiche né risorse esterne.</div></footer>
+</body>
+</html>
