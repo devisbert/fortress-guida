@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortress e la tua AI: chat, abbonamento o chiave</title>
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1324);--ink:light-dark(#0f1a2e,#eef2f8);--soft:light-dark(#5a6478,#a6b0c3);--line:light-dark(#dfe4ec,#24314a);--gold:#f5c518;--gold-ink:light-dark(#8a6a00,#f5c518);--navy:#0b1324;--panel:light-dark(#f4f6fa,#121d33);--warn:light-dark(#9a2d1f,#ff9b8a);--warnbg:light-dark(#fff1ee,#2a1717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}
+p,li{max-width:68ch}
+a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:3px}
+strong{font-weight:650}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.cover{background:var(--navy);color:#eef2f8;padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(24px,4vw,48px)}
+.cover .wrap{max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.02em;color:var(--gold)}
+.brand svg{width:34px;height:40px;flex:none}
+.cover h1{font-size:clamp(34px,5.4vw,52px);margin:18px 0 10px;color:#fff}
+.cover .sub{color:#c5cee0;font-size:18px;max-width:60ch;margin:0}
+.cover .meta{color:#8f9bb3;font-size:14px;margin-top:10px}
+.map{margin-top:clamp(22px,3vw,36px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;align-items:stretch}
+.step{position:relative;padding:16px 18px 18px;background:#121d33;border-top:3px solid var(--gold)}
+.step+.step{margin-left:14px}
+.step+.step::before{content:"";position:absolute;left:-14px;top:30px;width:14px;height:2px;background:var(--gold)}
+.step .n{font-size:13px;color:var(--gold);font-weight:700}
+.step h3{font-size:19px;color:#fff;margin:4px 0 6px}
+.step p{font-size:14.5px;color:#c5cee0;margin:0;line-height:1.45}
+.step code{color:#ffe58a;font-size:13.5px}
+.on{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:#c5cee0}
+.on b{color:var(--gold);font-weight:650}
+@media(max-width:900px){.map{grid-template-columns:minmax(0,1fr)}.step+.step{margin-left:0;margin-top:14px}.step+.step::before{left:30px;top:-14px;width:2px;height:14px}}
+</style>
+<style>
+.back{color:#c5cee0;font-size:15px;display:inline-block;padding:8px 0;margin-bottom:8px}
+.vie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.via{background:var(--panel);border-top:3px solid var(--gold);padding:14px 16px}
+.via h3{margin:0 0 6px;font-size:18px}.via p{margin:6px 0;font-size:16px;line-height:1.5}
+@media(max-width:900px){.vie{grid-template-columns:minmax(0,1fr)}}
+.copia{max-width:72ch;margin:16px 0}
+.copia label{display:block;font-weight:650;margin-bottom:6px}
+.copia input{width:100%;min-height:48px;font:inherit;padding:8px 12px;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:6px}
+#testo{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);padding:14px 16px;margin:12px 0;font-size:16px}
+#nome{font-weight:650;background:light-dark(#fdeeb0,#4a3d08);padding:0 3px}
+.copia button{width:100%;min-height:50px;font:inherit;font-weight:700;color:#0b1324;background:var(--gold);border:0;border-radius:6px;cursor:pointer}
+#esito{min-height:1.6em;margin:8px 0}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold-ink);outline-offset:2px}
+section{scroll-margin-top:8px}
+</style>
+<header class="cover"><div class="wrap">
+    <a class="back" href="./">Torna alla guida</a>
+    <div class="brand">
+      <svg viewBox="0 0 34 40" aria-hidden="true"><path d="M17 1 32 7v12c0 10-6.5 16.5-15 20C8.5 35.5 2 29 2 19V7z" fill="#f5c518"/><path d="M17 6 27 10v9c0 7-4.4 11.6-10 14.3C11.4 30.6 7 26 7 19v-9z" fill="#0b1324"/><rect x="12" y="17" width="10" height="9" rx="1.5" fill="#f5c518"/><path d="M14 17v-3a3 3 0 0 1 6 0v3" fill="none" stroke="#f5c518" stroke-width="2"/></svg>
+      Consentify Fortress
+    </div>
+    <h1>Fortress e la tua AI</h1>
+    <p class="sub">Che cos'è una chiave API, in che cosa è diversa da un abbonamento e come fartela creare senza essere un tecnico.</p>
+</div></header>
+<style>
+main{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 64px}
+section{padding-top:clamp(32px,4vw,52px);border-bottom:1px solid var(--line);padding-bottom:clamp(24px,3vw,36px)}
+section>h2{font-size:clamp(26px,3.2vw,34px);display:flex;gap:14px;align-items:baseline}
+section>h2 .k{color:var(--gold-ink);font-size:.8em;font-weight:700;flex:none}
+h3{font-size:20px;margin:26px 0 6px}
+.lead{font-size:18.5px;color:var(--soft);margin-top:10px}
+.box{border-left:4px solid var(--gold);background:var(--panel);padding:12px 16px;margin:16px 0;max-width:72ch}
+.box b:first-child{display:block;margin-bottom:2px}
+.box.warn{border-color:var(--warn);background:var(--warnbg)}
+.box.warn b:first-child{color:var(--warn)}
+.box p{margin:4px 0}
+ol.steps{counter-reset:s;list-style:none;padding:0;max-width:72ch}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 10px 46px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#0b1324;font-weight:700;display:grid;place-items:center;font-size:15px}
+table{border-collapse:collapse;width:100%;max-width:900px;margin:14px 0;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--soft);font-weight:600}
+.k-ui{font-weight:650}
+code{font-size:.92em;overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 40px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-size:13px}.stack td:empty{display:none}}
+</style>
+<main>
+<section id="strade">
+  <h2><span class="k">1</span>Tre modi di usare un'AI</h2>
+  <p>Fortress legge e oscura l'atto sul telefono. Il testo oscurato arriva a un'AI esterna solo se decidi tu di mandarglielo. Puoi farlo in tre modi.</p>
+  <div class="vie">
+    <div class="via"><h3>Chat gratuita</h3><p>Apri l'app o il sito dell'AI, incolli il testo e copi la risposta in Fortress.</p><p><b>Costo:</b> nessuno, con limiti d'uso.</p></div>
+    <div class="via"><h3>Chat in abbonamento</h3><p>Funziona allo stesso modo, con più possibilità e limiti più larghi. Si fa sempre copia e incolla.</p><p><b>Costo:</b> una cifra fissa al mese.</p></div>
+    <div class="via"><h3>Chiave API</h3><p>Fortress manda il testo e riceve la risposta da solo, dopo la tua conferma. Niente copia e incolla.</p><p><b>Costo:</b> paghi solo quanto usi.</p></div>
+  </div>
+  <div class="box"><b>L'abbonamento e la chiave sono cose diverse</b><p>Di solito sono due conti separati, anche presso la stessa azienda: anche se paghi già l'abbonamento alla chat, per usare la chiave devi caricare un credito a parte. Qualche piano ne comprende un po': controlla il tuo.</p></div>
+  <div class="box"><b>Quale scegliere</b><p>Se ti serve ogni tanto, comincia con la chat che usi già. Se la usi spesso, la chiave è più comoda e di solito ha condizioni sui dati pensate per il lavoro.</p></div>
+</section>
+
+<section id="chiave">
+  <h2><span class="k">2</span>Che cos'è una chiave API</h2>
+  <p>È un codice lungo, simile a una password, che collega Fortress al tuo conto presso un servizio di AI. Il servizio riconosce il codice, risponde e scala il costo dal tuo credito.</p>
+  <p>Il costo dipende da quanto è lungo il testo, da quanto è lunga la risposta e dal modello scelto. Paghi direttamente il servizio: Consentify non incassa nulla.</p>
+  <p><strong>Chi ha la tua chiave può spendere il tuo credito.</strong> Trattala come la carta di pagamento.</p>
+</section>
+
+<section id="creala">
+  <h2><span class="k">3</span>Fatti guidare dalla tua AI</h2>
+  <p>I siti dei servizi cambiano spesso, e istruzioni scritte qui diventerebbero presto sbagliate. L'AI che usi di solito può cercare quelle aggiornate e accompagnarti passo per passo. Scrivi quale servizio vuoi usare, copia la richiesta e incollala nella tua chat.</p>
+  <div class="copia">
+    <label for="servizio">Il servizio che vuoi usare</label>
+    <input id="servizio" maxlength="40" autocomplete="off" placeholder="Mistral">
+    <div id="testo">Voglio creare una chiave API di <span id="nome">[nome del servizio]</span> per usarla in un'app sul telefono. Non sono un tecnico.
+
+Cerca le istruzioni aggiornate sul sito ufficiale e guidami un passo alla volta, aspettando che ti scriva «fatto». Prima di creare la chiave aiutami a caricare un credito piccolo, a spegnere le ricariche automatiche e a mettere un limite di spesa.
+
+Poi dimmi, con il link alla pagina ufficiale:
+1. se i testi inviati con la chiave vengono usati per addestrare i modelli e come si evita;
+2. per quanto tempo restano sui server e chi può leggerli;
+3. in quali Paesi vengono elaborati.
+
+Se non trovi una risposta sul sito ufficiale, dimmelo. Non chiedermi mai di scriverti la chiave.</div>
+    <button type="button" id="copia">Copia la richiesta</button>
+    <p id="esito" role="status"></p>
+  </div>
+  <div class="box warn"><b>Mentre ti fai guidare</b>
+    <p><strong>Non incollare mai la chiave nella chat.</strong> Va messa solo in Fortress.</p>
+    <p>Anche un'AI può sbagliare o ricordare passi vecchi. Se quello che vedi è diverso da quello che dice, fermati e descriviglielo.</p>
+    <p>Prima di scrivere password o dati della carta, controlla che l'indirizzo sia quello del sito ufficiale.</p></div>
+</section>
+
+<section id="conservare">
+  <h2><span class="k">4</span>Usarla senza sorprese</h2>
+  <ul>
+    <li><b>Metti un limite di spesa</b> e comincia con un credito piccolo. Controlla se il limite blocca davvero la spesa o se manda solo un avviso.</li>
+    <li><b>Crea una chiave solo per Fortress.</b> Se serve, la cancelli senza toccare altro.</li>
+    <li><b>Incollala subito in Fortress:</b> di solito il sito la mostra una volta sola. Fortress la tiene nel portachiavi protetto del telefono.</li>
+    <li><b>Non fotografarla e non mandarla</b> per email o messaggio. Noi non te la chiederemo mai.</li>
+    <li><b>Se perdi il telefono</b>, o pensi che qualcuno l'abbia vista, cancellala dal sito del servizio e creane un'altra.</li>
+  </ul>
+</section>
+
+<section id="chat">
+  <h2><span class="k">5</span>Se usi la chat con il copia e incolla</h2>
+  <ol class="steps">
+    <li>Apri una <b>chat temporanea</b>, che in alcune app si chiama «in incognito». Controlla che ci sia scritto: è facile trovarsi in una chat normale.</li>
+    <li>Incolla il testo preparato da Fortress.</li>
+    <li>Copia la risposta <b>prima di uscire</b>: dopo potresti non ritrovarla.</li>
+    <li>Torna in Fortress e incollala. I nomi veri vengono rimessi sul telefono.</li>
+  </ol>
+  <p>Con un conto personale, anche a pagamento, il servizio può usare le chat normali per addestrare i suoi modelli. Cerca l'opzione nelle impostazioni sulla privacy e spegnila, oppure chiedi alla tua AI dove si trova.</p>
+  <div class="box warn"><b>«Non addestra» non vuol dire «nessuno legge»</b><p>Anche una chat temporanea può restare per un periodo sui server ed essere controllata per motivi di sicurezza, in certi casi da persone. Non toccare pollice su o pollice giù: il giudizio può mandare la conversazione a chi sviluppa il servizio.</p></div>
+</section>
+
+<section id="prima">
+  <h2><span class="k">6</span>Prima di mandare un atto</h2>
+  <ul>
+    <li><b>Leggi le condizioni del servizio</b> sul suo sito ufficiale: se addestra i modelli, per quanto conserva i testi, dove li elabora.</li>
+    <li><b>Rileggi tutta l'anteprima.</b> L'oscuramento automatico può sbagliare e, anche senza nomi, una vicenda può far riconoscere le persone.</li>
+    <li><b>Informa il cliente</b> che usi sistemi di intelligenza artificiale, come prevede l'art. 13 della legge 132/2025.</li>
+    <li><b>Verifica la risposta</b>, soprattutto norme, sentenze, date e importi. La responsabilità resta tua.</li>
+  </ul>
+</section>
+</main>
+<style>
+footer{background:var(--navy);color:#a6b0c3;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{max-width:1240px;margin:0 auto}
+footer b{color:var(--gold)}
+</style>
+<footer><div class="wrap"><b>Consentify Fortress</b> · dicembre 2026 · questa pagina non usa cookie, statistiche né risorse esterne. Il nome che scrivi sopra resta sul tuo dispositivo.</div></footer>
+<script>
+(function(){
+var c=document.getElementById('servizio'),n=document.getElementById('nome'),t=document.getElementById('testo'),e=document.getElementById('esito');
+c.addEventListener('input',function(){n.textContent=c.value.trim()||'[nome del servizio]';e.textContent=''});
+function seleziona(){var r=document.createRange(),s=getSelection();r.selectNodeContents(t);s.removeAllRanges();s.addRange(r)}
+document.getElementById('copia').addEventListener('click',function(){
+ if(!c.value.trim()){e.textContent='Scrivi prima il nome del servizio.';c.focus();return}
+ function ok(){e.textContent='Copiata. Ora incollala nella tua chat.'}
+ function ripiego(){seleziona();var f=false;try{f=document.execCommand('copy')}catch(x){}if(f)ok();else e.textContent='Non riesco a copiare: il testo è selezionato, copialo tu.'}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.textContent).then(ok,ripiego);else ripiego();
+});
+})();
+</script>
+</body>
+</html>
