@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Che cos'è una scheda di Fortress e come chiederne una</title>
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1324);--ink:light-dark(#0f1a2e,#eef2f8);--soft:light-dark(#5a6478,#a6b0c3);--line:light-dark(#dfe4ec,#24314a);--gold:#f5c518;--gold-ink:light-dark(#8a6a00,#f5c518);--navy:#0b1324;--panel:light-dark(#f4f6fa,#121d33);--warn:light-dark(#9a2d1f,#ff9b8a);--warnbg:light-dark(#fff1ee,#2a1717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}
+p,li{max-width:68ch}
+a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:3px}
+strong{font-weight:650}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.cover{background:var(--navy);color:#eef2f8;padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(24px,4vw,48px)}
+.cover .wrap{max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.02em;color:var(--gold)}
+.brand svg{width:34px;height:40px;flex:none}
+.cover h1{font-size:clamp(34px,5.4vw,52px);margin:18px 0 10px;color:#fff}
+.cover .sub{color:#c5cee0;font-size:18px;max-width:60ch;margin:0}
+.cover .meta{color:#8f9bb3;font-size:14px;margin-top:10px}
+.map{margin-top:clamp(22px,3vw,36px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;align-items:stretch}
+.step{position:relative;padding:16px 18px 18px;background:#121d33;border-top:3px solid var(--gold)}
+.step+.step{margin-left:14px}
+.step+.step::before{content:"";position:absolute;left:-14px;top:30px;width:14px;height:2px;background:var(--gold)}
+.step .n{font-size:13px;color:var(--gold);font-weight:700}
+.step h3{font-size:19px;color:#fff;margin:4px 0 6px}
+.step p{font-size:14.5px;color:#c5cee0;margin:0;line-height:1.45}
+.step code{color:#ffe58a;font-size:13.5px}
+.on{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:#c5cee0}
+.on b{color:var(--gold);font-weight:650}
+@media(max-width:900px){.map{grid-template-columns:minmax(0,1fr)}.step+.step{margin-left:0;margin-top:14px}.step+.step::before{left:30px;top:-14px;width:2px;height:14px}}
+</style>
+<style>
+.back{color:#c5cee0;font-size:15px;display:inline-block;padding:8px 0;margin-bottom:8px}
+.vie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.via{background:var(--panel);border-top:3px solid var(--gold);padding:14px 16px}
+.via h3{margin:0 0 6px;font-size:18px}.via p{margin:6px 0;font-size:16px;line-height:1.5}
+@media(max-width:900px){.vie{grid-template-columns:minmax(0,1fr)}}
+.copia{max-width:72ch;margin:16px 0}
+.copia label{display:block;font-weight:650;margin-bottom:6px}
+.copia input{width:100%;min-height:48px;font:inherit;padding:8px 12px;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:6px}
+#testo{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);padding:14px 16px;margin:12px 0;font-size:16px}
+#nome{font-weight:650;background:light-dark(#fdeeb0,#4a3d08);padding:0 3px}
+.copia button{width:100%;min-height:50px;font:inherit;font-weight:700;color:#0b1324;background:var(--gold);border:0;border-radius:6px;cursor:pointer}
+#esito{min-height:1.6em;margin:8px 0}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold-ink);outline-offset:2px}
+section{scroll-margin-top:8px}
+</style>
+<header class="cover"><div class="wrap">
+    <a class="back" href="./">Torna alla guida</a>
+    <div class="brand">
+      <svg viewBox="0 0 34 40" aria-hidden="true"><path d="M17 1 32 7v12c0 10-6.5 16.5-15 20C8.5 35.5 2 29 2 19V7z" fill="#f5c518"/><path d="M17 6 27 10v9c0 7-4.4 11.6-10 14.3C11.4 30.6 7 26 7 19v-9z" fill="#0b1324"/><rect x="12" y="17" width="10" height="9" rx="1.5" fill="#f5c518"/><path d="M14 17v-3a3 3 0 0 1 6 0v3" fill="none" stroke="#f5c518" stroke-width="2"/></svg>
+      Consentify Fortress
+    </div>
+    <h1>Che cos'è una scheda</h1>
+    <p class="sub">Quali controlli fa Fortress su un atto, quali atti conosce già e come chiedere quello che ti serve.</p>
+</div></header>
+<style>
+main{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 64px}
+section{padding-top:clamp(32px,4vw,52px);border-bottom:1px solid var(--line);padding-bottom:clamp(24px,3vw,36px)}
+section>h2{font-size:clamp(26px,3.2vw,34px);display:flex;gap:14px;align-items:baseline}
+section>h2 .k{color:var(--gold-ink);font-size:.8em;font-weight:700;flex:none}
+h3{font-size:20px;margin:26px 0 6px}
+.lead{font-size:18.5px;color:var(--soft);margin-top:10px}
+.box{border-left:4px solid var(--gold);background:var(--panel);padding:12px 16px;margin:16px 0;max-width:72ch}
+.box b:first-child{display:block;margin-bottom:2px}
+.box.warn{border-color:var(--warn);background:var(--warnbg)}
+.box.warn b:first-child{color:var(--warn)}
+.box p{margin:4px 0}
+ol.steps{counter-reset:s;list-style:none;padding:0;max-width:72ch}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 10px 46px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#0b1324;font-weight:700;display:grid;place-items:center;font-size:15px}
+table{border-collapse:collapse;width:100%;max-width:900px;margin:14px 0;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--soft);font-weight:600}
+.k-ui{font-weight:650}
+code{font-size:.92em;overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 40px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-size:13px}.stack td:empty{display:none}}
+</style>
+<main>
+<section id="cosa">
+  <h2><span class="k">1</span>Che cosa fa</h2>
+  <p>Una scheda è l'insieme dei controlli che Fortress fa da solo su un tipo di atto.</p>
+  <ol class="steps">
+    <li><b>Riconosce l'atto</b> dal suo testo.</li>
+    <li><b>Cerca le date</b>, per esempio quando è arrivato o quando c'è l'udienza. Le confermi tu.</li>
+    <li><b>Calcola le scadenze</b>, tenendo conto dei festivi e di agosto.</li>
+    <li><b>Controlla</b> che nell'atto ci sia quello che la legge richiede.</li>
+    <li><b>Mostra</b> accanto al risultato l'articolo di legge.</li>
+  </ol>
+  <div class="box"><b>Sono regole fisse, non un'AI</b><p>Sullo stesso atto danno sempre lo stesso risultato. Se manca un dato, o se la legge è discussa, la scheda scrive «da verificare».</p></div>
+  <p>Una scheda non dà pareri, non sceglie la strategia e non sostituisce il tuo controllo.</p>
+</section>
+
+<section id="esempio">
+  <h2><span class="k">2</span>Un esempio: il precetto</h2>
+  <table>
+    <thead><tr><th>Che cosa guarda la scheda</th><th>Articolo</th></tr></thead>
+    <tbody>
+    <tr><td>Il titolo esecutivo è indicato?</td><td>480&nbsp;c.p.c.</td></tr>
+    <tr><td>Ci sono almeno 10 giorni per pagare?</td><td>480&nbsp;c.p.c.</td></tr>
+    <tr><td>C'è l'avvertimento sul sovraindebitamento?</td><td>480&nbsp;c.p.c.</td></tr>
+    <tr><td>Quando il precetto perde efficacia?</td><td>481&nbsp;c.p.c.</td></tr>
+    <tr><td>Fino a quando ci si può opporre per vizi formali?</td><td>617&nbsp;c.p.c.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="presenti">
+  <h2><span class="k">3</span>Le 40 schede che ci sono già</h2>
+  <p>Dalla versione 0.9.23 l'elenco è anche nell'app, in Impostazioni → <span class="k-ui">Richiedi una scheda</span> → <span class="k-ui">Che cos'è una scheda?</span></p>
+  <div class="cols">
+    <div><h3>Processo civile</h3><ul><li>Atto di citazione ordinario</li><li>Comparsa di costituzione e risposta</li><li>Decreto ingiuntivo</li><li>Opposizione a decreto ingiuntivo</li><li>Sentenza civile</li><li>Intimazione di sfratto con citazione per la convalida</li></ul></div>
+    <div><h3>Esecuzioni</h3><ul><li>Atto di precetto</li><li>Atto di pignoramento presso terzi</li><li>Atto di pignoramento immobiliare</li><li>Verbale di pignoramento mobiliare</li><li>Atto della vendita forzata</li></ul></div>
+    <div><h3>Contratti e casa</h3><ul><li>Contratto di appalto</li><li>Diffida ad adempiere</li><li>Verbale di assemblea condominiale o delibera</li></ul></div>
+    <div><h3>Famiglia</h3><ul><li>Ricorso con decreto di fissazione dell’udienza nel rito famiglia</li><li>Atto di separazione</li></ul></div>
+    <div><h3>Lavoro</h3><ul><li>Lettera di contestazione disciplinare</li><li>Lettera di licenziamento</li><li>Conciliazione o rinuncia del lavoratore</li><li>Ricorso di lavoro con decreto di fissazione dell’udienza</li></ul></div>
+    <div><h3>Penale</h3><ul><li>Decreto penale di condanna</li><li>Avviso di conclusione delle indagini preliminari</li><li>Decreto di citazione diretta a giudizio</li><li>Ordinanza che dispone una misura cautelare personale</li><li>Sentenza penale</li></ul></div>
+    <div><h3>Strada e sanzioni</h3><ul><li>Verbale del Codice della strada</li><li>Verbale di sequestro o fermo amministrativo del veicolo</li><li>Sospensione o revoca della patente da parte del Prefetto</li><li>Provvedimento di revisione della patente</li><li>Ordinanza-ingiunzione</li></ul></div>
+    <div><h3>Fisco e previdenza</h3><ul><li>Avviso di accertamento</li><li>Cartella di pagamento o avviso di addebito</li><li>Sentenza del giudice tributario</li></ul></div>
+    <div><h3>Stranieri</h3><ul><li>Decisione sulla domanda di protezione internazionale</li><li>Decisione di trasferimento verso un altro Stato UE</li><li>Diniego o revoca del permesso di soggiorno o del nulla osta familiare</li><li>Decreto di rigetto o inammissibilità della domanda di cittadinanza</li><li>Decreto di espulsione del Prefetto</li></ul></div>
+    <div><h3>Amministrativo</h3><ul><li>Provvedimento amministrativo impugnabile al TAR</li><li>Provvedimento del TAR o del Consiglio di Stato</li></ul></div>
+  </div>
+</section>
+
+<section id="richiedi">
+  <h2><span class="k">4</span>Come chiederne una nuova</h2>
+  <p>Nell'app apri Impostazioni → <span class="k-ui">Richiedi una scheda</span>. Basta dire che atto è; le altre risposte aiutano a farla bene.</p>
+  <p>Il pulsante c'è dalla versione 0.9.23. Con una versione precedente apri Impostazioni → <span class="k-ui">Segnala un problema o un'idea</span> → <span class="k-ui">Idea</span> e rispondi alle stesse domande.</p>
+  <ol class="steps">
+    <li><b>Che atto è, e chi lo manda?</b></li>
+    <li><b>Da quali parole si riconosce?</b> Per esempio il titolo o una formula che c'è sempre.</li>
+    <li><b>Da quale giorno partono i termini?</b> Notifica, deposito, comunicazione, udienza.</li>
+    <li><b>Quali scadenze ha, e in quale articolo sono scritte?</b></li>
+    <li><b>Che cosa si controlla ogni volta a mano?</b></li>
+    <li><b>Quante volte al mese arriva?</b></li>
+  </ol>
+  <p>Se l'atto è già nell'elenco ma manca un controllo, puoi chiedere anche quello.</p>
+  <div class="box warn"><b>Niente nomi di clienti</b><p>Non scrivere dati personali. Se alleghi una foto dell'atto, prima di allegarla puoi coprire con il dito le parti da nascondere.</p></div>
+  <p>La richiesta parte dalla tua app di posta, solo se la invii tu. Ogni richiesta viene valutata: se bastano regole certe, la scheda arriva con un aggiornamento.</p>
+</section>
+</main>
+<style>
+footer{background:var(--navy);color:#a6b0c3;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{max-width:1240px;margin:0 auto}
+footer b{color:var(--gold)}
+</style>
+<footer><div class="wrap"><b>Consentify Fortress</b> · dicembre 2026 · questa pagina non usa cookie, statistiche né risorse esterne.</div></footer>
+
+</body>
+</html>
