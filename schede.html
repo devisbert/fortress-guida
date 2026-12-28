@@ -6,7 +6,8 @@
 <title>Che cos'è una scheda di Fortress e come chiederne una</title>
 <style>
 
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1324);--ink:light-dark(#0f1a2e,#eef2f8);--soft:light-dark(#5a6478,#a6b0c3);--line:light-dark(#dfe4ec,#24314a);--gold:#f5c518;--gold-ink:light-dark(#8a6a00,#f5c518);--navy:#0b1324;--panel:light-dark(#f4f6fa,#121d33);--warn:light-dark(#9a2d1f,#ff9b8a);--warnbg:light-dark(#fff1ee,#2a1717)}
+:root{--bg:#ffffff;--ink:#0f1a2e;--soft:#5a6478;--line:#dfe4ec;--gold:#f5c518;--gold-ink:#8a6a00;--navy:#0b1324;--panel:#f4f6fa;--warn:#9a2d1f;--warnbg:#fff1ee}
+@supports (color:light-dark(#fff,#000)){:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1324);--ink:light-dark(#0f1a2e,#eef2f8);--soft:light-dark(#5a6478,#a6b0c3);--line:light-dark(#dfe4ec,#24314a);--gold:#f5c518;--gold-ink:light-dark(#8a6a00,#f5c518);--navy:#0b1324;--panel:light-dark(#f4f6fa,#121d33);--warn:light-dark(#9a2d1f,#ff9b8a);--warnbg:light-dark(#fff1ee,#2a1717)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -22,8 +23,8 @@ strong{font-weight:650}
 <style>
 .cover{background:var(--navy);color:#eef2f8;padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(24px,4vw,48px)}
 .cover .wrap{max-width:1240px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.02em;color:var(--gold)}
-.brand svg{width:34px;height:40px;flex:none}
+.brand{display:flex;align-items:center;font-weight:700;letter-spacing:.02em;color:var(--gold)}
+.brand svg{margin-right:12px;width:34px;height:40px;flex:none}
 .cover h1{font-size:clamp(34px,5.4vw,52px);margin:18px 0 10px;color:#fff}
 .cover .sub{color:#c5cee0;font-size:18px;max-width:60ch;margin:0}
 .cover .meta{color:#8f9bb3;font-size:14px;margin-top:10px}
@@ -35,7 +36,7 @@ strong{font-weight:650}
 .step h3{font-size:19px;color:#fff;margin:4px 0 6px}
 .step p{font-size:14.5px;color:#c5cee0;margin:0;line-height:1.45}
 .step code{color:#ffe58a;font-size:13.5px}
-.on{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:#c5cee0}
+.on span{margin:0 18px 8px 0}.on{margin-top:16px;display:flex;flex-wrap:wrap;font-size:14px;color:#c5cee0}
 .on b{color:var(--gold);font-weight:650}
 @media(max-width:900px){.map{grid-template-columns:minmax(0,1fr)}.step+.step{margin-left:0;margin-top:14px}.step+.step::before{left:30px;top:-14px;width:2px;height:14px}}
 </style>
@@ -67,8 +68,8 @@ section{scroll-margin-top:8px}
 <style>
 main{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 64px}
 section{padding-top:clamp(32px,4vw,52px);border-bottom:1px solid var(--line);padding-bottom:clamp(24px,3vw,36px)}
-section>h2{font-size:clamp(26px,3.2vw,34px);display:flex;gap:14px;align-items:baseline}
-section>h2 .k{color:var(--gold-ink);font-size:.8em;font-weight:700;flex:none}
+section>h2{font-size:clamp(26px,3.2vw,34px);display:flex;align-items:baseline}
+section>h2 .k{margin-right:14px;color:var(--gold-ink);font-size:.8em;font-weight:700;flex:none}
 h3{font-size:20px;margin:26px 0 6px}
 .lead{font-size:18.5px;color:var(--soft);margin-top:10px}
 .box{border-left:4px solid var(--gold);background:var(--panel);padding:12px 16px;margin:16px 0;max-width:72ch}
